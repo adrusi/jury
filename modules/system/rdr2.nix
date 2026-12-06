@@ -6,14 +6,20 @@
 #   - launch options: `/run/current-system/sw/bin/rdr2-launch %command%`
 #   - in-game API: DX12. Through vkd3d-proton it runs ~60% faster than the
 #     game's own Vulkan renderer on Intel Xe3 (54 vs 34 fps, same 1080p scene)
+#
+# After a Mesa update, the first launch is slow: Steam reprocesses Vulkan
+# shaders before starting it (let it finish or skip it), and the game then
+# rebuilds its pipelines while still pinned to one core, so the window can
+# take over a minute to appear.
 { lib, pkgs, ... }:
 let
   # The game's startup entitlement check races when it runs on several CPUs,
   # failing with "ACTIVATION ERROR: not entitled". Start the whole tree pinned
   # to cpu 0, free the launcher once RDR2.exe exists, and free the game's
-  # threads a while after its window is up. Pinned, the main menu (and so the
-  # end of the check) comes ~25s after the window; freeing it right at the
-  # window still fails sometimes. WINE_CPU_TOPOLOGY keeps Wine reporting
+  # threads once the launcher reports its rich presence, which happens just
+  # before the main menu. Startup time varies a lot (pinned, the menu came
+  # 25s after the window on one Mesa and 60s on the next), so a fixed delay
+  # from the window doesn't hold up. WINE_CPU_TOPOLOGY keeps Wine reporting
   # every CPU while pinned, so the game sizes its thread pools for the whole
   # machine rather than for one core.
   rdr2-launch = pkgs.writeShellScriptBin "rdr2-launch" ''
@@ -44,16 +50,19 @@ let
         done
       }
 
-      until game=$(pgrep -x RDR2.exe); do
+      # by command line: newer wine renames processes after their main thread
+      until game=$(pgrep -o -f '^[A-Za-z]:\\.*\\RDR2\.exe'); do
         kill -0 $root 2>/dev/null || exit
         sleep 0.1
       done
       widen "$game"
-      until grep -q 'Phase Four: Game Window Active' "$launcherlog" 2>/dev/null; do
+      # give up waiting after 5 minutes rather than stay pinned forever
+      for _ in $(seq 1500); do
+        grep -q 'Presence.asmx/SetRichPresence' "$launcherlog" 2>/dev/null && break
         kill -0 "$game" 2>/dev/null || exit
         sleep 0.2
       done
-      sleep "''${RDR2_WIDEN_DELAY:-40}"
+      sleep "''${RDR2_WIDEN_DELAY:-5}"
       # wine remembers the affinity the process started with and applies it
       # to every new thread, so keep freeing them
       while kill -0 "$game" 2>/dev/null; do
