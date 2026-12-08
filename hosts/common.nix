@@ -166,7 +166,7 @@
 
     home.packages = [
       pkgs.bitwarden-cli
-      pkgs.claude-desktop
+      # pkgs.claude-desktop
       pkgs.pavucontrol
       pkgs.python314Packages.subliminal
       pkgs.yubikey-manager
