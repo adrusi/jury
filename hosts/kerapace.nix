@@ -9,7 +9,8 @@
 {
   # Bare-metal kerapace. Owns the real hardware: kernel, LUKS, bootloader.
   # Kept as a fallback boot target while migrating to the Fedora-hosted
-  # nspawn container (see chaos.nix). Shared config is in dmodel-common.nix.
+  # nspawn container (see chaos.nix in d_jury). Shared config is in
+  # dmodel-common.nix.
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     ./dmodel-common.nix

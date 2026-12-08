@@ -2,6 +2,24 @@
 
 personal nix configuration (NixOS + home-manager). public repo
 
+## work hosts live elsewhere
+
+the work hosts (chaos, east) are defined in a separate private flake, d_jury,
+which takes this one as an input. anything that shouldn't reach personal
+machines (private work inputs) goes there, so this flake's inputs stay
+fetchable everywhere. for d_jury's use, this flake exports:
+
+- `nixosModules.*` — system modules (`nixosModules.zsh`, ...), the `common` and
+  `dmodel-common` baselines, `design` (the design-language options), and
+  `base` (overlays + nixpkgs config)
+- `lib.userModules.*` — per-user home modules: functions from a username to a
+  NixOS module, e.g. `lib.userModules.zsh "autumn"`
+- `lib.mkNixos { modules; specialArgs ? {}; }` — builds a host with `base` and
+  this flake's inputs as the `inputs` specialArg (which its modules expect)
+
+after changing anything here that the work hosts use, push, then
+`nix flake update jury` in d_jury.
+
 ## private submodules
 
 one flake input comes from a private repo, pulled in as a git submodule so the

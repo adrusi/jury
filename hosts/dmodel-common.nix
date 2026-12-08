@@ -10,7 +10,8 @@
   # baseline in common.nix. Hardware/boot-specific bits live in the per-host
   # entrypoints:
   #   - kerapace.nix : bare-metal (boot, LUKS, bootloader, gdm/gnome)
-  #   - chaos.nix    : systemd-nspawn container guest (greetd/sway)
+  #   - chaos.nix    : systemd-nspawn container guest (greetd/sway), in the
+  #                    private d_jury flake
   imports = [
     ./common.nix
 
