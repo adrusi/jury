@@ -96,7 +96,6 @@
         claude = import ./modules/home/claude.nix;
         direnv = import ./modules/home/direnv.nix;
         discord = import ./modules/home/discord.nix;
-        dmodel = import ./modules/home/dmodel/module.nix;
         firefox = import ./modules/home/firefox.nix;
         ghostty = import ./modules/home/ghostty.nix;
         git = import ./modules/home/git.nix;
@@ -121,9 +120,8 @@
           nixpkgs.config.allowUnfree = true;
         };
 
-        # host baselines
+        # graphical-host baseline
         common = ./hosts/common.nix;
-        dmodel-common = ./hosts/dmodel-common.nix;
 
         design = ./modules/design/options.nix;
 
@@ -164,8 +162,6 @@
 
       # personal laptop
       nixosConfigurations.roarke = mkNixos { modules = [ ./hosts/roarke.nix ]; };
-      # bare-metal fallback
-      nixosConfigurations.kerapace = mkNixos { modules = [ ./hosts/kerapace.nix ]; };
 
       # work hosts (chaos, east) live in the private d_jury flake, built on
       # the exports above

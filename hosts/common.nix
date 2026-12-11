@@ -7,7 +7,7 @@
 }:
 {
   # Generic personal baseline shared by all graphical NixOS hosts.
-  # Work-specific (dmodel) config layers on top in dmodel-common.nix;
+  # Work-specific (dmodel) config layers on top in d_jury's dmodel-common.nix;
   # hardware/boot-specific bits live in the per-host entrypoints.
   imports = [
     inputs.home-manager.nixosModules.home-manager

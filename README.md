@@ -9,9 +9,9 @@ which takes this one as an input. anything that shouldn't reach personal
 machines (private work inputs) goes there, so this flake's inputs stay
 fetchable everywhere. for d_jury's use, this flake exports:
 
-- `nixosModules.*` — system modules (`nixosModules.zsh`, ...), the `common` and
-  `dmodel-common` baselines, `design` (the design-language options), and
-  `base` (overlays + nixpkgs config)
+- `nixosModules.*` — system modules (`nixosModules.zsh`, ...), the `common`
+  graphical-host baseline, `design` (the design-language options), and `base`
+  (overlays + nixpkgs config)
 - `lib.userModules.*` — per-user home modules: functions from a username to a
   NixOS module, e.g. `lib.userModules.zsh "autumn"`
 - `lib.mkNixos { modules; specialArgs ? {}; }` — builds a host with `base` and
@@ -71,7 +71,7 @@ this repo needs the bootstrap step below to apply it.
 3. rebuild:
 
    ```sh
-   nixos-rebuild switch --flake .#kerapace
+   nixos-rebuild switch --flake .#roarke
    ```
 
 ## updating the private submodules
