@@ -89,7 +89,6 @@
       # Per-user modules: each is a function from a username to a NixOS module
       # configuring that user's home-manager profile.
       userModules = {
-        astroid = import ./modules/home/astroid.nix;
         atelier = import ./modules/home/atelier.nix;
         bitwarden = import ./modules/home/bitwarden.nix;
         chromium = import ./modules/home/chromium.nix;

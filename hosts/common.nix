@@ -33,7 +33,6 @@
     (import ../modules/home/firefox.nix "firefox")
     (import ../modules/home/bitwarden.nix "firefox")
 
-    # (import ../modules/home/astroid.nix "autumn")
     (import ../modules/home/bitwarden.nix "autumn")
     (import ../modules/home/chromium.nix "autumn")
     (import ../modules/home/claude.nix "autumn")
