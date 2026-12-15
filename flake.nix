@@ -84,7 +84,16 @@
         claude-desktop = import ./packages/claude-desktop.nix { pkgs = final; };
         noto-sans-condensed-static = import ./packages/noto-condensed.nix { pkgs = final; };
       };
-      overlays = [ localPackagesOverlay inputs.firefox-addons.overlays.default ];
+      # Everything that wants sway (the NixOS and home-manager sway modules,
+      # grimshot, ...) gets the swayfx fork instead of building stock sway.
+      swayfxOverlay = final: _prev: {
+        sway-unwrapped = inputs.swayfx.packages.${final.stdenv.hostPlatform.system}.default;
+      };
+      overlays = [
+        localPackagesOverlay
+        swayfxOverlay
+        inputs.firefox-addons.overlays.default
+      ];
 
       # Per-user modules: each is a function from a username to a NixOS module
       # configuring that user's home-manager profile.

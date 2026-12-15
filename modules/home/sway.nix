@@ -10,7 +10,6 @@ let
   mod = "Mod4";
 
   hmCfg = config.home-manager.users.${username};
-  swayCfg = hmCfg.wayland.windowManager.sway;
 in
 {
   # Behavior only: keybinds, services, which programs run and how they act.
@@ -173,16 +172,6 @@ in
 
     wayland.windowManager.sway = {
       enable = true;
-      # The swayfx flake only exports the unwrapped build, so run it through
-      # nixpkgs' sway wrapper ourselves (as nixpkgs' own swayfx does); setting
-      # `package` means home-manager no longer applies wrapperFeatures and
-      # extraSessionCommands for us.
-      package = pkgs.sway.override {
-        sway-unwrapped = inputs.swayfx.packages.${pkgs.stdenv.system}.default;
-        inherit (swayCfg) extraSessionCommands;
-        withBaseWrapper = swayCfg.wrapperFeatures.base;
-        withGtkWrapper = swayCfg.wrapperFeatures.gtk;
-      };
       wrapperFeatures.gtk = true;
       # gdm launches sway without a login shell, so nothing else would put
       # home.sessionVariables into the session
@@ -354,7 +343,7 @@ in
 
     services.swayidle =
       let
-        swaymsg = "${inputs.swayfx.packages.${pkgs.stdenv.system}.default}/bin/swaymsg";
+        swaymsg = "${pkgs.sway-unwrapped}/bin/swaymsg";
         loginctl = "${pkgs.systemd}/bin/loginctl";
         systemctl = "${pkgs.systemd}/bin/systemctl";
         hyprlock = "${hmCfg.programs.hyprlock.package}/bin/hyprlock";

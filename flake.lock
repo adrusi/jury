@@ -318,11 +318,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1793515751,
-        "narHash": "sha256-Z7yRoBxRgyx94WnvYRqoKk3Tz4jYgz0gTHuDWASHtYw=",
+        "lastModified": 1797298103,
+        "narHash": "sha256-+kSUfWE/G6fzcFLUvtteOrLd3zKTnUU8CKVoXae1qt0=",
         "owner": "adrusi",
         "repo": "swayfx",
-        "rev": "06c205d9639164803bc4102f64e17ac967601c37",
+        "rev": "2a620065a0d62a9c924aae7eb02dd153e56eefbe",
         "type": "github"
       },
       "original": {
