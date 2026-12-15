@@ -1,4 +1,4 @@
 [submodule "assets/pragmatapro"]
 	path = assets/pragmatapro
-	url = git@github.com:adrusi/pragmatapro-files.git
+	url = git@github.com:~/adrusi/pragmatapro-files.git
 	branch = main
