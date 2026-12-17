@@ -142,7 +142,7 @@
   services.desktopManager.gnome.enable = true;
 
   home-manager.users.autumn = {
-    home.packages = [ pkgs.mullvad-vpn ];
+    home.packages = [ pkgs.mullvad-vpn pkgs.vintagestory ];
 
     wayland.windowManager.sway.config.input."type:touchpad" = {
       tap = "disabled";
